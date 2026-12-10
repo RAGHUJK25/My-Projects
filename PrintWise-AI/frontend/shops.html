@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Find Printing Shops - PrintWise AI</title>
+
+    <link
+        rel="icon"
+        href="data:,"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="logo">
+
+        PrintWise <span>AI</span>
+
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="analyze.html">
+            Analyze PDF
+        </a>
+
+        <a
+            href="shops.html"
+            class="active"
+        >
+            Find Shops
+        </a>
+
+        <a href="#">
+            Login
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<main class="shops-page">
+
+
+    <!-- HEADER -->
+
+    <section class="shops-header">
+
+        <p class="tagline">
+            SMART PRINTING NETWORK
+        </p>
+
+
+        <h1>
+            Find Nearby
+            <span>Printing Shops</span>
+        </h1>
+
+
+        <p>
+            Compare printing prices, services,
+            availability and shop information.
+        </p>
+
+    </section>
+
+
+
+    <!-- SEARCH -->
+
+    <section class="shop-search">
+
+    <input
+        type="text"
+        id="shopSearch"
+        placeholder="Search by shop name or city..."
+    >
+
+    <button
+        id="searchButton"
+        type="button"
+    >
+        Search
+    </button>
+
+</section>
+
+
+<!-- LOCATION SECTION -->
+
+<section class="location-section">
+
+    <div class="location-info">
+
+        <span class="location-icon">
+            📍
+        </span>
+
+        <div>
+
+            <h3>
+                Find Shops Near You
+            </h3>
+
+            <p id="locationStatus">
+                Use your current location to
+                find the nearest printing shops.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <button
+        type="button"
+        id="locationButton"
+        class="location-button"
+    >
+
+        📍 Use My Location
+
+    </button>
+
+</section>
+
+
+    <!-- SHOP LIST -->
+
+    <section
+        class="shop-list"
+        id="shopList"
+    >
+
+        <div class="loading">
+
+            Loading printing shops...
+
+        </div>
+
+    </section>
+    <!-- =====================================================
+     SMART PRINT RECOMMENDATION
+====================================================== -->
+
+<section
+    class="recommendation-section"
+    id="recommendationSection"
+    style="display: none;">
+
+    <div class="recommendation-header">
+
+        <div>
+
+            <p class="tagline">
+                PRINTWISE AI RECOMMENDATION
+            </p>
+
+            <h2>
+                Best Printing Option
+            </h2>
+
+            <p>
+                Compare your PDF printing cost across
+                nearby printing shops.
+            </p>
+
+        </div>
+
+        <span class="ai-badge">
+            🧠 AI
+        </span>
+
+    </div>
+
+
+    <!-- PDF SUMMARY -->
+
+    <div class="pdf-summary">
+
+        <div class="summary-item">
+
+            <span>
+                📑 Total Pages
+            </span>
+
+            <strong id="recommendTotalPages">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="summary-item">
+
+            <span>
+                ⚫ B&W
+            </span>
+
+            <strong id="recommendBWPages">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="summary-item">
+
+            <span>
+                🎨 Color
+            </span>
+
+            <strong id="recommendColorPages">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- BEST SHOP -->
+
+    <div
+        class="best-shop"
+        id="bestShop">
+
+    </div>
+
+
+    <!-- COMPARISON -->
+
+    <div class="comparison-container">
+
+        <h3>
+            Shop Price Comparison
+        </h3>
+
+        <div
+            id="comparisonList"
+            class="comparison-list">
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<footer>
+
+    <p>
+        © 2026 PrintWise AI
+        • Intelligent Printing Platform
+    </p>
+
+</footer>
+
+<script src="recommendation.js"></script>
+<script src="shops.js"></script>
+
+</body>
+
+</html>

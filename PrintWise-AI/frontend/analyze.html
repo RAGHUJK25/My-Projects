@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analyze PDF - PrintWise AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:,">
+
+</head>
+
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            PrintWise <span>AI</span>
+        </div>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="analyze.html" class="active">
+                Analyze PDF
+            </a>
+
+            <a href="shops.html">Find Shops</a>
+
+            <a href="#">Login</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="analyzer-page">
+
+        <section class="analyzer-header">
+
+            <p class="tagline">
+                AI POWERED DOCUMENT ANALYSIS
+            </p>
+
+            <h1>
+                Analyze Your <span>PDF</span>
+            </h1>
+
+            <p>
+                Upload your PDF and PrintWise AI will analyze
+                the document to identify color, black-and-white
+                and blank pages.
+            </p>
+
+        </section>
+
+
+        <!-- UPLOAD AREA -->
+
+        <section class="upload-container">
+
+            <div class="upload-box" id="uploadBox">
+
+                <div class="upload-icon">
+                    📄
+                </div>
+
+                <h2>
+                    Upload your PDF
+                </h2>
+
+                <p>
+                    Drag and drop your PDF here
+                    or select a file from your computer.
+                </p>
+
+
+                <label for="pdfInput"
+                       class="upload-button">
+
+                    Choose PDF
+
+                </label>
+
+
+                <input
+                    type="file"
+                    id="pdfInput"
+                    accept=".pdf,application/pdf"
+                    hidden
+                >
+
+
+                <p class="file-limit">
+                    Maximum file size: 20 MB
+                </p>
+
+            </div>
+
+
+            <!-- SELECTED FILE -->
+
+            <div class="file-preview"
+                 id="filePreview"
+                 style="display: none;">
+
+                <div class="file-information">
+
+                    <div class="pdf-icon">
+                        📕
+                    </div>
+
+                    <div>
+
+                        <h3 id="fileName">
+                            document.pdf
+                        </h3>
+
+                        <p id="fileSize">
+                            0 MB
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="remove-button"
+                    id="removeFile">
+
+                    Remove
+
+                </button>
+
+            </div>
+
+
+            <!-- ANALYZE BUTTON -->
+
+            <button
+    type="button"
+    id="analyzeButton">
+    Analyze PDF
+</button>
+
+            <!-- MESSAGE -->
+
+            <div
+                class="upload-message"
+                id="uploadMessage">
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYSIS RESULT -->
+
+        <section
+            class="result-section"
+            id="resultSection"
+            style="display: none;">
+
+            <div class="result-header">
+
+                <div>
+
+                    <p class="tagline">
+                        ANALYSIS COMPLETE
+                    </p>
+
+                    <h2>
+                        Your Print Analysis
+                    </h2>
+
+                </div>
+
+                <span class="success-badge">
+                    ✓ Completed
+                </span>
+
+            </div>
+
+
+            <div class="result-cards">
+
+                <div class="result-card">
+
+                    <span class="result-icon">
+                        📑
+                    </span>
+
+                    <p>Total Pages</p>
+
+                    <strong id="totalPages">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <span class="result-icon">
+                        ⚫
+                    </span>
+
+                    <p>B&W Pages</p>
+
+                    <strong id="bwPages">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <span class="result-icon">
+                        🎨
+                    </span>
+
+                    <p>Color Pages</p>
+
+                    <strong id="colorPages">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <span class="result-icon">
+                        ⬜
+                    </span>
+
+                    <p>Blank Pages</p>
+
+                    <strong id="blankPages">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="print-plan">
+
+                <h3>
+                    Recommended Print Plan
+                </h3>
+
+                <div class="plan-row">
+
+                    <span>
+                        B&W Pages
+                    </span>
+
+                    <strong id="planBW">
+                        0 pages
+                    </strong>
+
+                </div>
+
+
+                <div class="plan-row">
+
+                    <span>
+                        Color Pages
+                    </span>
+
+                    <strong id="planColor">
+                        0 pages
+                    </strong>
+
+                </div>
+
+
+                <div class="plan-row">
+
+                    <span>
+                        Blank Pages to Remove
+                    </span>
+
+                    <strong id="planBlank">
+                        0 pages
+                    </strong>
+
+                </div>
+
+
+                <div class="plan-row">
+
+                    <span>
+                        Duplex Printing
+                    </span>
+
+                    <strong>
+                        Recommended
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+       <!-- ==========================================
+     DOWNLOAD OPTIMIZED PDFs
+     ========================================== -->
+
+<section class="download-section" id="downloadSection">
+
+    <div class="download-header">
+
+        <p class="tagline">
+            OPTIMIZED DOCUMENTS
+        </p>
+
+        <h3>
+            Download Optimized PDFs
+        </h3>
+
+        <p>
+            Choose the version you want to print.
+        </p>
+
+    </div>
+
+
+    <div class="download-buttons">
+
+
+        <!-- B&W PDF -->
+
+        <button
+            type="button"
+            id="downloadBW"
+            class="download-card"
+            disabled>
+
+            <span class="download-icon">
+                ⚫
+            </span>
+
+            <strong>
+                B&W PDF
+            </strong>
+
+            <small>
+                Black & white pages only
+            </small>
+
+            <span
+                class="download-status"
+                id="bwStatus">
+
+                Preparing...
+
+            </span>
+
+        </button>
+
+
+        <!-- COLOR PDF -->
+
+        <button
+            type="button"
+            id="downloadColor"
+            class="download-card"
+            disabled>
+
+            <span class="download-icon">
+                🎨
+            </span>
+
+            <strong>
+                Color PDF
+            </strong>
+
+            <small>
+                Color pages only
+            </small>
+
+            <span
+                class="download-status"
+                id="colorStatus">
+
+                Preparing...
+
+            </span>
+
+        </button>
+
+
+        <!-- PRINTABLE PDF -->
+
+        <button
+            type="button"
+            id="downloadPrintable"
+            class="download-card"
+            disabled>
+
+            <span class="download-icon">
+                🖨️
+            </span>
+
+            <strong>
+                Printable PDF
+            </strong>
+
+            <small>
+                Blank pages removed
+            </small>
+
+            <span
+                class="download-status"
+                id="printableStatus">
+
+                Preparing...
+
+            </span>
+
+        </button>
+
+
+    </div>
+
+</section>
+<!-- ==========================================
+     PRINT COST CALCULATOR
+     ========================================== -->
+
+<section class="cost-section" id="costSection">
+
+    <div class="cost-header">
+
+        <p class="tagline">
+            SMART PRINTING
+        </p>
+
+        <h2>
+            Calculate Your Printing Cost
+        </h2>
+
+        <p>
+            Enter your local printing rates to estimate
+            the cost of printing your document.
+        </p>
+
+    </div>
+
+
+    <!-- PRICE INPUTS -->
+
+    <div class="price-grid">
+
+
+        <!-- B&W -->
+
+        <div class="price-card">
+
+            <div class="price-icon">
+                ⚫
+            </div>
+
+            <h3>
+                B&W Printing
+            </h3>
+
+            <label>
+                Price per page
+            </label>
+
+            <div class="price-input">
+
+                <span>₹</span>
+
+                <input
+                    type="number"
+                    id="bwPrice"
+                    value="1"
+                    min="0"
+                    step="0.5"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- COLOR -->
+
+        <div class="price-card">
+
+            <div class="price-icon">
+                🎨
+            </div>
+
+            <h3>
+                Color Printing
+            </h3>
+
+            <label>
+                Price per page
+            </label>
+
+            <div class="price-input">
+
+                <span>₹</span>
+
+                <input
+                    type="number"
+                    id="colorPrice"
+                    value="5"
+                    min="0"
+                    step="0.5"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- DUPLEX -->
+
+        <div class="price-card">
+
+            <div class="price-icon">
+                📄
+            </div>
+
+            <h3>
+                Duplex Printing
+            </h3>
+
+            <label>
+                Price per sheet
+            </label>
+
+            <div class="price-input">
+
+                <span>₹</span>
+
+                <input
+                    type="number"
+                    id="duplexPrice"
+                    value="1.5"
+                    min="0"
+                    step="0.5"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CALCULATE -->
+
+    <button
+        type="button"
+        id="calculateCost"
+        class="calculate-cost-btn">
+
+        Calculate Printing Cost
+
+    </button>
+
+
+    <!-- COST RESULT -->
+
+    <div
+        class="cost-result"
+        id="costResult"
+        style="display:none;">
+
+        <div class="cost-result-header">
+
+            <div>
+
+                <p class="tagline">
+                    COST ANALYSIS
+                </p>
+
+                <h3>
+                    Your Estimated Printing Cost
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="cost-cards">
+
+
+            <div class="cost-card">
+
+                <span>
+                    ⚫
+                </span>
+
+                <p>
+                    B&W Cost
+                </p>
+
+                <strong id="bwCost">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="cost-card">
+
+                <span>
+                    🎨
+                </span>
+
+                <p>
+                    Color Cost
+                </p>
+
+                <strong id="colorCost">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="cost-card">
+
+                <span>
+                    💰
+                </span>
+
+                <p>
+                    Normal Cost
+                </p>
+
+                <strong id="normalCost">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="cost-card">
+
+                <span>
+                    📄
+                </span>
+
+                <p>
+                    Duplex Estimate
+                </p>
+
+                <strong id="duplexCost">
+                    ₹0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- SAVING -->
+
+        <div class="saving-result">
+
+            <div>
+
+                <span>
+                    💡
+                </span>
+
+                <strong>
+                    Estimated Saving
+                </strong>
+
+            </div>
+
+            <strong id="estimatedSaving">
+                ₹0
+            </strong>
+
+        </div>
+
+
+        <!-- RECOMMENDATION -->
+
+        <div class="smart-recommendation">
+
+            <span>
+                🤖
+            </span>
+
+            <div>
+
+                <strong>
+                    PrintWise Recommendation
+                </strong>
+
+                <p id="recommendationText">
+                    Analyze your document to get
+                    a recommendation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <script src="analyze.js"></script>
+
+</body>
+
+</html>
