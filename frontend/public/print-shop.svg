@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="52" y1="25" x2="818" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2F7FE"/>
+      <stop offset="1" stop-color="#DDEBFA"/>
+    </linearGradient>
+    <linearGradient id="store" x1="117" y1="91" x2="514" y2="362" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E9F1FB"/>
+    </linearGradient>
+    <linearGradient id="printer" x1="496" y1="215" x2="751" y2="379" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#477DB5"/>
+      <stop offset="1" stop-color="#24558A"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="450" rx="28" fill="url(#sky)"/>
+  <circle cx="744" cy="85" r="37" fill="#FFFFFF" fill-opacity=".72"/>
+  <circle cx="740" cy="84" r="16" fill="#E8F1FC"/>
+  <path d="M66 372C166 338 262 394 385 370C522 343 673 346 814 374V450H66V372Z" fill="#D1E2F4"/>
+  <rect x="106" y="130" width="424" height="232" rx="13" fill="url(#store)" stroke="#BDD0E5" stroke-width="4"/>
+  <path d="M86 147L123 78H508L548 147H86Z" fill="#315F91"/>
+  <path d="M106 145H530V190H106V145Z" fill="#80A8D4"/>
+  <path d="M106 145H166V190H106V145Z" fill="#FFFFFF"/>
+  <path d="M226 145H286V190H226V145Z" fill="#FFFFFF"/>
+  <path d="M346 145H406V190H346V145Z" fill="#FFFFFF"/>
+  <path d="M466 145H526V190H466V145Z" fill="#FFFFFF"/>
+  <rect x="137" y="213" width="186" height="149" rx="7" fill="#D8E8F8"/>
+  <path d="M153 229H307V350H153V229Z" fill="#F7FAFE"/>
+  <path d="M230 229V350" stroke="#C1D5EB" stroke-width="5"/>
+  <path d="M153 290H307" stroke="#C1D5EB" stroke-width="5"/>
+  <rect x="346" y="213" width="146" height="149" rx="7" fill="#315F91"/>
+  <rect x="367" y="232" width="104" height="94" rx="4" fill="#F6FAFF"/>
+  <path d="M384 253H453M384 270H453M384 287H440" stroke="#91B1D7" stroke-width="6" stroke-linecap="round"/>
+  <text x="419" y="344" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">PRINT SHOP</text>
+  <ellipse cx="631" cy="376" rx="137" ry="18" fill="#B7CEE8"/>
+  <path d="M563 230L590 184H694L725 230V262H563V230Z" fill="#FFFFFF" stroke="#C5D6E8" stroke-width="4"/>
+  <path d="M581 201H703V230H581V201Z" fill="#EDF4FC"/>
+  <path d="M510 252C510 236 523 224 539 224H732C749 224 762 237 762 253V344C762 360 749 372 732 372H539C523 372 510 360 510 344V252Z" fill="url(#printer)"/>
+  <path d="M535 252H736V302H535V252Z" fill="#204B7B"/>
+  <rect x="557" y="271" width="111" height="7" rx="3.5" fill="#92B8E1"/>
+  <circle cx="711" cy="275" r="7" fill="#B7D4F1"/>
+  <path d="M552 321H720L741 355H533L552 321Z" fill="#F5F9FE"/>
+  <path d="M575 337H696" stroke="#C6D9EE" stroke-width="5" stroke-linecap="round"/>
+  <path d="M576 349H674" stroke="#D5E2F0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M72 313C91 285 91 257 72 229C53 257 53 285 72 313Z" fill="#87B1D7"/>
+  <path d="M70 357V290" stroke="#5485B3" stroke-width="5" stroke-linecap="round"/>
+  <path d="M72 296C50 286 42 269 44 251C65 260 76 274 72 296Z" fill="#A4C5E4"/>
+  <path d="M72 327C92 313 98 296 95 278C76 289 67 306 72 327Z" fill="#6F9FCB"/>
+  <path d="M795 284C795 266 809 252 827 252C845 252 859 266 859 284C859 309 827 339 827 339C827 339 795 309 795 284Z" fill="#4B80B8"/>
+  <circle cx="827" cy="284" r="10" fill="#FFFFFF"/>
+</svg>

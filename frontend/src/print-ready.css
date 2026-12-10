@@ -1,0 +1,16 @@
+.analysis-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.analysis-downloads .secondary-btn {
+  font-size: 10px;
+  padding: 9px 10px;
+}
+
+.analysis-downloads .secondary-btn:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
