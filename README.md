@@ -47,6 +47,8 @@ API docs: http://127.0.0.1:8000/docs
 ### AI assistant configuration
 Set `AI_API_KEY` or `OPENAI_API_KEY` in `backend/.env` to the key for your OpenAI-compatible provider. The backend accepts either key name. Optionally set `AI_BASE_URL` (the provider API base URL) and `AI_MODEL`; defaults target OpenAI's API and `gpt-4o-mini`. Restart the backend after changing `.env`. If the provider returns HTTP 401, verify the key is active and belongs to the provider configured in `AI_BASE_URL`. If it returns HTTP 429, check provider billing, available credits, project spending limits, and API rate limits. Customer and owner chats use different PrintWise guidance. Chat text and the signed-in role are sent to the configured provider; uploaded PDFs, account records, and shop/order records are not included in the assistant request. Review the provider's data-retention terms before use.
 
+If the provider is unavailable or not configured, the chatbot displays a local PrintWise help response instead of a raw provider error.
+
 ### Email and payment configuration
 In-app notifications work without external credentials. To enable Gmail alerts, set `SMTP_USERNAME` to the sending Gmail address and `SMTP_APP_PASSWORD` to a Google App Password in `backend/.env` (remove spaces from the 16-character value). Use an App Password, not your Gmail account password; keep it private and do not commit `.env`. SMTP defaults to Gmail on port 587 with STARTTLS. Set `SMTP_FROM` only if the sender address should differ.
 

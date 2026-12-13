@@ -1,4 +1,5 @@
 import io
+import asyncio
 import os
 import tempfile
 import unittest
@@ -12,10 +13,10 @@ _test_path = Path(_test_root.name)
 os.environ["DATABASE_URL"] = f"sqlite:///{(_test_path / 'shop-deletion.db').as_posix()}"
 os.environ["UPLOAD_DIR"] = (_test_path / "uploads").as_posix()
 
-from fastapi import HTTPException
+from fastapi import HTTPException, UploadFile
 
 from app.database import SessionLocal, engine
-from app.main import SHOP_IMAGE_DIR, _assistant_reply, delete_owner_shop
+from app.main import SHOP_IMAGE_DIR, _assistant_reply, _offline_assistant_reply, delete_owner_shop, replace_document
 from app.models import Document, Notification, Order, Payment, Shop, ShopImage, User
 
 
@@ -120,8 +121,27 @@ class ShopDeletionTests(unittest.TestCase):
         self.assertIsNotNone(self.db.get(Order, self.order_id))
         self.assertTrue(all(path.exists() for path in self.image_paths))
 
+    def test_replaces_document_with_corrected_source(self):
+        upload=UploadFile(file=io.BytesIO(b"Corrected print document"),filename="corrected.txt")
+
+        result=asyncio.run(replace_document(self.document_id,upload,self.customer,self.db))
+
+        document=self.db.get(Document,self.document_id)
+        self.assertEqual(result["filename"],"corrected.txt")
+        self.assertEqual(document.filename,"corrected.txt")
+        self.assertEqual(document.page_count,1)
+        self.assertTrue(Path(document.stored_path).is_file())
+
 
 class AIProviderAuthorizationTests(unittest.TestCase):
+    def test_offline_reply_handles_download_question(self):
+        reply=_offline_assistant_reply([
+            type("Message",(),{"role":"user","content":"How do I download my PDF?"})()
+        ])
+
+        self.assertIn("Offline PrintWise help",reply)
+        self.assertIn("View document",reply)
+
     def test_provider_401_returns_configuration_guidance(self):
         error = HTTPError(
             "https://provider.test/v1/chat/completions",

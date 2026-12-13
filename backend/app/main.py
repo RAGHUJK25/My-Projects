@@ -378,10 +378,27 @@ def _assistant_reply(role, messages):
         raise HTTPException(502,"The AI provider returned an empty assistant response.")
     return content.strip()
 
+def _offline_assistant_reply(messages):
+    text=next((item.content.lower() for item in reversed(messages) if item.role=="user"), "")
+    if any(word in text for word in ("hi","hello","hlo","hey")):
+        return "Offline PrintWise help: Hello! I can help with document previews, downloads, print estimates, nearby shops, and order updates."
+    if any(word in text for word in ("download","pdf","file")):
+        return "Offline PrintWise help: Upload your document, use View document to preview it, then download the print-ready or separated PDF from the analysis panel."
+    if any(word in text for word in ("estimate","cost","saving","calculator")):
+        return "Offline PrintWise help: Open the Print cost calculator to compare page counts, shop prices, and duplex savings."
+    if any(word in text for word in ("shop","nearby","location")):
+        return "Offline PrintWise help: Open Shops to browse available print shops and compare their location, services, and prices."
+    if any(word in text for word in ("order","status","track")):
+        return "Offline PrintWise help: Open Orders to review your print jobs and their latest status."
+    return "Offline PrintWise help: I can guide you through document previews and edits, downloads, print estimates, nearby shops, and order tracking."
+
 @app.post("/api/assistant/chat")
 async def assistant_chat(data:AssistantChatIn,user:User=Depends(current_user)):
-    reply=await asyncio.to_thread(_assistant_reply,user.role,data.messages)
-    return {"reply":reply}
+    try:
+        reply=await asyncio.to_thread(_assistant_reply,user.role,data.messages)
+        return {"reply":reply,"fallback":False}
+    except HTTPException:
+        return {"reply":_offline_assistant_reply(data.messages),"fallback":True}
 
 @app.post("/api/auth/register")
 def register(data:RegisterIn, db:Session=Depends(get_db)):
@@ -571,6 +588,67 @@ def print_ready_document(document_id:int,user:User=Depends(require_role("custome
     stem=re.sub(r"[^A-Za-z0-9._-]+","_",Path(document.filename).stem).strip("._-") or "document"
     return FileResponse(str(printable),media_type="application/pdf",
                         filename=f"{stem[:100]}-print-ready.pdf")
+
+@app.put("/api/documents/{document_id}/replace")
+async def replace_document(document_id:int,file:UploadFile=File(...),user:User=Depends(require_role("customer")),db:Session=Depends(get_db)):
+    document=db.get(Document,document_id)
+    if not document or document.customer_id!=user.id:
+        raise HTTPException(404,"Document not found")
+    if not file.filename:
+        raise HTTPException(400,"Please choose a file")
+    filename=Path(file.filename.replace("\\","/")).name
+    content=await file.read()
+    if len(content)>20*1024*1024:
+        raise HTTPException(413,"Files must be smaller than 20 MB")
+
+    target=UPLOAD_DIR/f"{uuid.uuid4().hex}_print_ready.pdf"
+    temporary=UPLOAD_DIR/f".replace-{uuid.uuid4().hex}"
+    temporary.mkdir(parents=True,exist_ok=True)
+    try:
+        count=convert_document(content,filename,str(target))
+        result=analyse_pdf(str(target),str(temporary),document.id)
+    except ValueError as exc:
+        target.unlink(missing_ok=True)
+        shutil.rmtree(temporary,ignore_errors=True)
+        raise HTTPException(400,str(exc)) from exc
+    except Exception as exc:
+        target.unlink(missing_ok=True)
+        shutil.rmtree(temporary,ignore_errors=True)
+        raise HTTPException(422,f"PDF analysis failed: {str(exc)}") from exc
+
+    old_path=Path(document.stored_path)
+    document.filename=filename
+    document.stored_path=str(target)
+    document.page_count=count
+    document.color_pages=result["color_pages"]
+    document.bw_pages=result["bw_pages"]
+    document.blank_pages=result["blank_pages"]
+    db.commit()
+    db.refresh(document)
+
+    for kind in ("color","bw"):
+        source=temporary/f"document_{document.id}_{kind}.pdf"
+        destination=UPLOAD_DIR/f"document_{document.id}_{kind}.pdf"
+        if source.is_file():
+            source.replace(destination)
+        else:
+            destination.unlink(missing_ok=True)
+    shutil.rmtree(temporary,ignore_errors=True)
+    if old_path != target:
+        old_path.unlink(missing_ok=True)
+
+    result["separated_files"]={
+        kind:f"/api/documents/{document.id}/separated/{kind}"
+        for kind in ("color","bw")
+        if kind in result["separated_files"]
+    }
+    result.update({
+        "id":document.id,
+        "filename":document.filename,
+        "source_format":Path(filename).suffix.lower().lstrip("."),
+        "print_ready_file":f"/api/documents/{document.id}/print-ready",
+    })
+    return result
 
 @app.get("/api/shops")
 def shops(lat:float=12.9255,lon:float=77.5667,document_id:int|None=None,copies:int=1,duplex:bool=False,

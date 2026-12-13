@@ -4,7 +4,7 @@ export async function fetchFile(path) {
   const token=localStorage.getItem('pw_token');
   const headers=token?{Authorization:`Bearer ${token}`}:{};
   const response=await fetch(fileUrl(path),{headers});
-  if(!response.ok) throw new Error('Unable to load the separated PDF. Please try again.');
+  if(!response.ok) throw new Error('Unable to load the PDF. Please try again.');
   return response.blob();
 }
 export async function downloadFile(path, filename) {
